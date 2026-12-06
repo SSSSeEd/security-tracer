@@ -3,6 +3,28 @@
    Updated weekly from JPCERT/CC and IPA primary sources. Newest first. */
 ST.NEWS_STATIC = [
  {
+  "id": "jpcert-at260036",
+  "date": "2026-12-01",
+  "org": "JPCERT/CC",
+  "severity": "注意",
+  "title": "Movable TypeにおけるOSコマンドインジェクションの脆弱性（CVE-2026-125615）に関する注意喚起",
+  "url": "https://www.jpcert.or.jp/at/2026/at260036.html",
+  "summary": "シックス・アパートが12月1日に公表した、Movable Typeの脆弱性。悪用されると、遠隔の第三者が任意のOSコマンドを実行するおそれがある。同社は、この脆弱性を悪用した攻撃を観測しているとしている。",
+  "points": [
+   "対象: ソフトウェア版・Premium の 9.3.1 以前、9.0.11 以前、8.8.7 以前（Premium の MT8 系は 2.19 以前）。サポート終了版を含む 3.3 以降のすべてのバージョンが影響を受けるとされる",
+   "クラウド版は、12月1日のメンテナンスで修正済み",
+   "対策: 修正済みバージョンへのアップデート。早期の対策が難しい場合の回避策として、mt-wizard.cgi の削除が挙げられている",
+   "開発元が侵害調査の方法を公開しており、詳細は開発元の情報を確認する"
+  ],
+  "terms": [
+   "cmdi",
+   "rce",
+   "patch",
+   "vulnerability"
+  ],
+  "verifiedAt": "2026-12-07"
+ },
+ {
   "id": "rakuten-sec-2026-11-17",
   "date": "2026-11-17",
   "org": "楽天証券（公式発表）",
