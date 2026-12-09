@@ -125,5 +125,6 @@ ST.SRC = {
   cwe416: {org:"MITRE", label:"CWE-416: Use After Free", url:"https://cwe.mitre.org/data/definitions/416.html", checked:"2026-11-30"},
   cwe125: {org:"MITRE", label:"CWE-125: Out-of-bounds Read", url:"https://cwe.mitre.org/data/definitions/125.html", checked:"2026-11-30"},
   nist80038a: {org:"NIST", label:"SP 800-38A ブロック暗号の利用モード（ECB・CBC・CFB・OFB・CTR。2001年12月）", url:"https://csrc.nist.gov/pubs/sp/800/38/a/final", checked:"2026-11-30"},
+  rfc8017: {org:"IETF", label:"RFC 8017 PKCS #1: RSA Cryptography Specifications Version 2.2（§5.1 暗号化・復号のプリミティブ）", url:"https://www.rfc-editor.org/rfc/rfc8017", checked:"2026-12-09"},
   heartbleed: {org:"Heartbleed.com（Codenomicon/Synopsys）", label:"The Heartbleed Bug（OpenSSL のハートビート実装の誤り）", url:"https://heartbleed.com/", checked:"2026-11-30"},
 };

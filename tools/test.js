@@ -140,3 +140,23 @@ test("upcomingReviews: days より先のものは含まない", () => {
   assert.deepStrictEqual([...ST.upcomingReviews(0,1)], ["x"]);
 });
 
+
+/* 暗号の計算過程（js/widgets/crypto-steps.js の ST.calc）の検算。 */
+test("crypto-steps: 繰り返し二乗法・逆元・SHA-256 が正しい", () => {
+  const crypto = require("node:crypto");
+  const win = {}; const ctx = { window: win, console }; vm.createContext(ctx);
+  const store = {};
+  const ST = loadST();
+  ST.widget = ST.widget || (() => {});
+  const ctx2 = vm.createContext({ window: { ST }, console });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "js", "widgets", "crypto-steps.js"), "utf8"), ctx2, { filename: "crypto-steps.js" });
+  const c = ST.calc;
+  assert.strictEqual(c.modpowTrace(5, 6, 23).result, 8);
+  for (const [b, e, m] of [[42, 65537 % 1000, 391], [7, 123, 323], [2, 10, 1000]]) assert.strictEqual(c.modpowTrace(b, e, m).result, Number(BigInt(b) ** BigInt(e) % BigInt(m)));
+  const k = c.rsaKey(17, 23, 3); assert.strictEqual(k.n, 391); assert.strictEqual((k.e * k.d) % k.phi, 1);
+  for (const m of [2, 42, 390]) assert.strictEqual(c.modpowTrace(c.modpowTrace(m, k.e, k.n).result, k.d, k.n).result, m);
+  assert.strictEqual(c.sha.K[0].toString(16), "428a2f98"); assert.strictEqual(c.sha.H0[0].toString(16), "6a09e667");
+  for (const s of ["", "abc", "Hello, SecurityTracer!", "x".repeat(55)]) assert.strictEqual(c.sha256Trace(new TextEncoder().encode(s)).digest, crypto.createHash("sha256").update(s).digest("hex"));
+  assert.strictEqual(c.caesar("Hello", 3).map(r => r.out).join(""), "Khoor");
+  assert.deepStrictEqual(c.xor(c.xor([72, 105], [75]), [75]), [72, 105]);
+});
