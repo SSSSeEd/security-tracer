@@ -127,4 +127,9 @@ ST.SRC = {
   nist80038a: {org:"NIST", label:"SP 800-38A ブロック暗号の利用モード（ECB・CBC・CFB・OFB・CTR。2001年12月）", url:"https://csrc.nist.gov/pubs/sp/800/38/a/final", checked:"2026-11-30"},
   rfc8017: {org:"IETF", label:"RFC 8017 PKCS #1: RSA Cryptography Specifications Version 2.2（§5.1 暗号化・復号のプリミティブ）", url:"https://www.rfc-editor.org/rfc/rfc8017", checked:"2026-12-09"},
   heartbleed: {org:"Heartbleed.com（Codenomicon/Synopsys）", label:"The Heartbleed Bug（OpenSSL のハートビート実装の誤り）", url:"https://heartbleed.com/", checked:"2026-11-30"},
+  gnunum: {org:"GNU coreutils", label:"GNU coreutils マニュアル 27.3 Numeric Modes（4=読む・2=書く・1=実行/検索、所有者・グループ・その他の桁）", url:"https://www.gnu.org/software/coreutils/manual/html_node/Numeric-Modes.html", checked:"2026-12-09"},
+  man7chmod: {org:"Linux man-pages", label:"chmod(1)（記号モード [ugoa][-+=][rwxXst]。who を省くと umask のビットは影響を受けない）", url:"https://man7.org/linux/man-pages/man1/chmod.1.html", checked:"2026-12-09"},
+  man7umask: {org:"Linux man-pages", label:"umask(2)（作成時のモードから umask のビットを外す。0666 & ~022 = 0644。man-pages 6.19）", url:"https://man7.org/linux/man-pages/man2/umask.2.html", checked:"2026-12-09"},
+  man7path: {org:"Linux man-pages", label:"path_resolution(7)（途中のディレクトリに検索(x)権限が必要。所有者・グループ・その他の順で1組を使う）", url:"https://man7.org/linux/man-pages/man7/path_resolution.7.html", checked:"2026-12-09"},
+  man7hier: {org:"Linux man-pages", label:"hier(7)（/etc・/home・/root・/tmp・/var/log・/usr/bin などの役割。man-pages 6.19）", url:"https://man7.org/linux/man-pages/man7/hier.7.html", checked:"2026-12-09"},
 };

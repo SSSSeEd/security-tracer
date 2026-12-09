@@ -40,6 +40,8 @@ const SHELL = [
   "js/widgets/ai.js",
   "js/widgets/net-redun.js",
   "js/widgets/net-fw.js",
+  "js/widgets/linux-sh.js",
+  "js/widgets/linux-perm.js",
   "js/widgets/dev.js",
   "js/widgets/packetsim.js",
   "js/widgets/battle.js",
