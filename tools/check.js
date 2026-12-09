@@ -58,6 +58,12 @@ if (ST && ST.W) {
     if (t.sim && !ST.SC[t.sim]) bad(`term ${t.id}: 未登録のシミュレーター ${t.sim}`);
     (t.src || []).forEach(s => { if (!ST.SRC[s]) bad(`term ${t.id}: 未登録の出典 ${s}`); });
     if (!(t.src || []).length) bad(`term ${t.id}: 出典（src）が1つもない`);
+    (t.ex || []).forEach((e, i) => {
+      if (!e.h || !e.p) bad(`term ${t.id}: ex[${i}] に h/p がない`);
+      if (!(e.src || []).length && !e.ai) bad(`term ${t.id}: ex[${i}] に出典(src)も「出典なし(AI)」の理由(ai)もない`);
+      (e.src || []).forEach(s => { if (!ST.SRC[s]) bad(`term ${t.id}: ex[${i}] の未登録の出典 ${s}`); });
+      JSON.stringify(e).replace(/\[\[([\w-]+)(?:\|[^\]]*)?\]\]/g, (_, id) => { if (!ST.TERM[id]) bad(`term ${t.id}: ex[${i}] のリンク先の用語 ${id} がない`); });
+    });
     JSON.stringify([t.summary, t.how, t.risk, t.defense]).replace(/\[\[([\w-]+)(?:\|[^\]]*)?\]\]/g, (_, id) => { if (!ST.TERM[id]) bad(`term ${t.id}: リンク先の用語 ${id} がない`); });
   });
   lessons.forEach(l => JSON.stringify(l.blocks).replace(/\[\[([\w-]+)(?:\|[^\]]*)?\]\]/g, (_, id) => { if (!ST.TERM[id]) bad(`lesson ${l.id}: リンク先の用語 ${id} がない`); }));
