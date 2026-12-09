@@ -1,7 +1,7 @@
 "use strict";
 /* Offline support. Network first (so lessons and news stay current), falling back to the cached copy when offline.
    Same-origin GET only; web fonts from other origins are not cached (system fonts are used offline). */
-const CACHE = "sectracer-v10";
+const CACHE = "sectracer-v11";
 const SHELL = [
   "./",
   "index.html",
@@ -25,6 +25,7 @@ const SHELL = [
   "js/widgets/crypto-keyx.js",
   "js/widgets/crypto-pwstore.js",
   "js/widgets/crypto.js",
+  "js/widgets/crypto-steps.js",
   "js/widgets/auth.js",
   "js/widgets/web.js",
   "js/widgets/web-server.js",

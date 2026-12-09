@@ -52,6 +52,8 @@
               <dt>アリスの計算</dt><dd>B^a mod p = ${B}^${a} mod ${p} = ${sA}</dd>
               <dt>ボブの計算</dt><dd>A^b mod p = ${A}^${b} mod ${p} = ${sB}</dd></dl>
               <div class="verdict good" style="margin-top:8px">共通鍵 = ${sA}（どちらも (g^a)^b = (g^b)^a になるため一致）</div></div>
+            <div class="card" style="padding:12px"><div class="eyebrow">A = g^a mod p の計算の中身</div>${ST.calc.modpowHtml(g, a, p)}
+              <p class="cap">${g}^${a} をそのまま計算せず、毎回 mod ${p} で小さく保ちます。実際の鍵交換では指数が数千ビットなので、この繰り返しが数千回になります（それでも現代のPCなら一瞬で終わります）。</p></div>
             <div class="card" style="padding:12px"><div class="eyebrow">盗み見る人に見えるもの</div><p class="hexbox">p=${p}, g=${g}, A=${A}, B=${B}</p>
               <p class="cap" style="margin-top:6px">A から a を求める問題を「離散対数問題」と呼びます。p=23なら総当たりですぐ解けますが、実際には数千ビットの素数や楕円曲線（X25519など）を使うため、現実的な時間では解けません。</p></div>`;
         };
