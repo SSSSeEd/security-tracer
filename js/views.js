@@ -14,7 +14,8 @@
     { id: "mobile", g: "スマホ", color: "var(--c9)" },
     { id: "cloud", g: "クラウド", color: "var(--c10)" },
     { id: "ai", g: "AI", color: "var(--c11)" },
-    { id: "dev", g: "開発の基礎", color: "var(--c6)" }
+    { id: "dev", g: "開発の基礎", color: "var(--c6)" },
+    { id: "linux", g: "Linux", color: "var(--c13)" }
   ];
   /* Lab catalog is built from widget metadata (group, name, desc, order); widgets without a group (e.g. packetsim) are not labs. */
   ST.LABS = ST.LAB_GROUPS.map(g => ({ ...g, items: Object.entries(ST.W).filter(([, w]) => w.group === g.id).sort((a, b) => (a[1].order ?? 99) - (b[1].order ?? 99)).map(([id, w]) => [id, w.name, w.desc]) }));
@@ -132,6 +133,7 @@
     const c = ST.COURSE[l.course], prev = c.lessons[l.idx - 1], next = c.lessons[l.idx + 1] || (ST.COURSES[ST.COURSES.indexOf(c) + 1] || {}).lessons?.[0];
     const block = b => b.p ? `<p>${md(b.p)}</p>` : b.h ? `<h2>${esc(b.h)}</h2>` : b.list ? `<ul>${b.list.map(x => `<li>${md(x)}</li>`).join("")}</ul>`
       : b.w ? `<div data-widget="${b.w}" data-opts='${esc(JSON.stringify(b.o || {}))}'></div>` : b.callout ? `<div class="callout ${b.kind || "info"}">${md(b.callout)}</div>`
+      : b.code ? `<pre class="ex-code">${esc(b.code)}</pre>`
       : b.key ? `<div class="keypoints"><div class="eyebrow">このレッスンのポイント</div><ul>${b.key.map(x => `<li>${md(x)}</li>`).join("")}</ul></div>` : "";
     // Group consecutive prose blocks into reading columns; widgets span the full width.
     let html = "", buf = "";
