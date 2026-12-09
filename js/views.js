@@ -237,6 +237,7 @@
       <article class="card detail">
         <div><div class="eyebrow">${esc(t.cat)} · ${esc(t.en)}</div><h1>${esc(t.name)}</h1><p class="lead" style="color:var(--ink);font-size:16px">${md(t.summary)}</p></div>
         <section><h2>仕組み</h2><p>${md(t.how)}</p></section>
+        ${t.ex ? `<section class="ex"><h2>計算と具体例</h2>${t.ex.map(e => `<div class="ex-item"><h3>${esc(e.h)}</h3><p>${md(e.p)}</p>${e.code ? `<pre class="ex-code">${esc(e.code)}</pre>` : ""}<p class="ex-src">${e.src ? "出典: " + e.src.filter(k => ST.SRC[k]).map(k => `<a href="${esc(ST.SRC[k].url)}" target="_blank" rel="noopener">${esc(ST.SRC[k].label.replace(/（.*$/, ""))}</a>`).join(" / ") : ""}${e.src && e.ai ? "　" : ""}${e.ai ? `<strong>出典なし(AI)</strong>：${esc(e.ai)}` : ""}</p></div>`).join("")}</section>` : ""}
         <section><h2>危険性</h2><p>${md(t.risk)}</p></section>
         <section><h2>対策</h2><ul>${t.defense.map(d => `<li>${md(d)}</li>`).join("")}</ul></section>
         ${ST.legalBox(ST.legalAreaOf.cat(t.cat))}
