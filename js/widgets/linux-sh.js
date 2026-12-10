@@ -159,6 +159,19 @@
 
   const promptOf = w => "ayumi@lab:" + (w.cwd === "/home/ayumi" ? "~" : w.cwd.startsWith("/home/ayumi/") ? "~" + w.cwd.slice(11) : w.cwd) + "$";
 
+  /* Text map of the fake file system: current dir highlighted, unreadable entries get a lock. */
+  const treeHtml = w => {
+    const lines = [], walk = (p, pre, last, top) => {
+      const n = w.fs[p], nm = top ? "/" : base(p) + (n.t === "d" ? "/" : ""), lock = !can(n, 4) || (blocked(w, p) ? 1 : 0);
+      const label = p === w.cwd ? `<span class="here">${esc(nm)}</span>` : esc(nm);
+      lines.push(`<span class="m">${top ? "" : pre + (last ? "└ " : "├ ")}</span>${label} <span class="m">${octal(n.m)}</span>${lock ? ' <span class="lock">🔒</span>' : ""}`);
+      const ks = n.t === "d" ? kids(w, p) : [];
+      ks.forEach((k, i) => walk(k, top ? "" : pre + (last ? "  " : "│ "), i === ks.length - 1, false));
+    };
+    walk("/", "", true, true);
+    return lines.join("\n");
+  };
+
   /* One terminal + a list of tasks. task: {t, tpl, hint, ok(w, ev), done} */
   const term = (id, cfg) => ST.widget(id, {
     title: cfg.title, group: "linux", name: cfg.name, desc: cfg.desc, order: cfg.order,
@@ -169,6 +182,8 @@
       el.innerHTML = `<p class="cap">${esc(cfg.intro)}（ファイル・ユーザー・日付はすべて架空。入力したコマンドは、このページの中の模擬で動くだけで、実際には何も実行されません）</p>
         <ol data-tasks style="padding-left:20px;margin:6px 0"></ol>
         <div data-card class="card" style="padding:10px 12px"></div>
+        <div class="eyebrow">いまの場所（地図）</div><div class="lx-tree" data-tree style="max-height:220px;overflow:auto" aria-label="ディレクトリの地図"></div>
+        <p class="lx-legend">オレンジ＝今いる場所 ／ 🔒＝ayumi は読めない（Permission denied）／ 右の数字＝権限</p>
         <div class="hexbox" data-log style="white-space:pre-wrap;max-height:280px;overflow:auto;margin-top:8px" aria-live="polite" role="log"></div>
         <form data-f style="display:flex;gap:6px;align-items:center;margin-top:6px"><span class="num" data-p style="white-space:nowrap;font-size:12px"></span>
           <input class="input" data-in autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="コマンド入力" style="flex:1;font-family:var(--f-mono)"></form>
@@ -181,6 +196,7 @@
         $("[data-card]").innerHTML = t ? `<div class="eyebrow">課題 ${idx + 1} / ${cfg.tasks.length}</div><p style="margin:2px 0">${ST.md(t.t)}</p><p class="num" style="margin:2px 0">${esc(t.tpl)}　<span class="cap">（▢を埋める）</span></p>
           <button class="btn small" type="button" data-a="hint">ヒント</button><p class="cap" data-hint style="margin:4px 0 0">${shown ? ST.md(t.hint) : ""}</p>` : `<div class="eyebrow">全課題クリア</div>`;
         $("[data-p]").textContent = promptOf(w);
+        const tr = $("[data-tree]"); tr.innerHTML = treeHtml(w); const hh = tr.querySelector(".here"); if (hh) tr.scrollTop = Math.max(0, hh.offsetTop - tr.offsetTop - 60);
         const v = $("[data-vd]");
         v.innerHTML = idx >= cfg.tasks.length ? `<div class="verdict good" style="margin-top:8px">すべてクリア<p>${esc(cfg.done)}</p></div>` : "";
         if (idx >= cfg.tasks.length) ST.markLab(id);
