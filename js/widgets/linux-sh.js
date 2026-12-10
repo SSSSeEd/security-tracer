@@ -225,6 +225,36 @@
     }
   });
 
+
+  /* Figure for the lesson: one ls -l line, split into tappable fields. Not listed as a lab (group "linux-fig"). */
+  ST.widget("lx-lsl", {
+    title: "ls -l の1行を読む", group: "linux-fig", name: "ls -l の1行", desc: "", order: 99,
+    mount(el) {
+      const FIELDS = [
+        ["type", "-", "種類", "先頭の1文字。- はファイル、d はディレクトリ。", "u"],
+        ["own", "rw-", "所有者の権限", "持ち主（ayumi）に使われる組。読む・書く。", "u"],
+        ["grp", "r--", "グループの権限", "グループ（ayumi）の人に使われる組。読むだけ。", "g"],
+        ["oth", "r--", "その他の権限", "上の2つに当てはまらない人に使われる組。読むだけ。", "o"],
+        ["n", "1", "リンク数", "ハードリンクの数。最初は気にしなくて大丈夫。", ""],
+        ["u", "ayumi", "所有者", "このファイルの持ち主。", ""],
+        ["g", "ayumi", "グループ", "このファイルのグループ。", ""],
+        ["sz", "39", "サイズ", "バイト数。", ""],
+        ["dt", "Dec 1 09:30", "更新日時", "最後に変更された日時（架空）。", ""],
+        ["nm", "notes.txt", "名前", "ファイル名。", ""]];
+      let cur = "own";
+      el.innerHTML = `<p class="cap">ls -l の1行（架空）。色のついた所をタップすると意味が出ます。</p>
+        <div class="lx-tree" style="white-space:normal;display:flex;flex-wrap:wrap;gap:6px;align-items:center" data-line></div>
+        <div class="lx-j hit" data-exp style="display:block"></div>`;
+      const draw = () => {
+        el.querySelector("[data-line]").innerHTML = FIELDS.map(f => `<button type="button" class="lx-bit" data-f="${f[0]}" aria-pressed="${f[0] === cur}" style="min-height:44px;padding:4px 10px;flex-direction:row;font-size:16px">${esc(f[1])}</button>`).join("");
+        const f = FIELDS.find(x => x[0] === cur);
+        el.querySelector("[data-exp]").innerHTML = `<b>${esc(f[2])}</b>：${esc(f[3])}`;
+      };
+      el.addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { cur = b.dataset.f; draw(); } });
+      draw();
+    }
+  });
+
   term("lx-walk", {
     title: "模擬ターミナル：ファイルの世界を歩く", name: "ファイルの世界を歩く（pwd・ls・cd・cat）", desc: "pwd・ls・cd・cat を打って、架空のLinuxの中を歩く。上から順に8課題", order: 1,
     intro: "課題のとおりにコマンドを打ってみましょう。入力欄に打って Enter（iPadは記号ボタンも使えます）。",
