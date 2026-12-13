@@ -3,6 +3,69 @@
    Updated weekly from JPCERT/CC and IPA primary sources. Newest first. */
 ST.NEWS_STATIC = [
  {
+  "id": "jpcert-at260039",
+  "date": "2026-12-10",
+  "org": "JPCERT/CC",
+  "severity": "緊急",
+  "title": ".NET Frameworkにおけるリモートコード実行が可能な脆弱性（CVE-2026-142748）に関する注意喚起",
+  "url": "https://www.jpcert.or.jp/at/2026/at260039.html",
+  "summary": "マイクロソフトが12月9日に公表した、.NET Framework の脆弱性。ASP.NET が有効な環境で、遠隔の第三者が認証なしに任意のコードを実行するおそれがある。実証コードの公開後、悪用が急速に拡大しているとされ、国内組織からも悪用の試みの観測や被害の報告があるという。",
+  "points": [
+   "対象: .NET Framework 4.8.1、4.8、4.7.2、4.7.1、4.7、4.6.2、3.5。.NET 5 以降と .NET Core は影響を受けない",
+   "原因は ASP.NET のランタイムコンパイル処理で、IIS 上で ASP.NET が有効な環境や、同処理を使う製品（Exchange Server や SharePoint Server など）も影響を受けると報告されている",
+   "報告された攻撃には、Webシェルの設置、ASP.NET の暗号鍵（machineKey）の窃取の試み、IIS サーバーへのランサムウェア展開の試みが含まれる",
+   "対策: マイクロソフトの .NET Framework のセキュリティ更新プログラムを速やかに適用し、再起動する。すぐに適用できない場合は、アクセスを信頼できる接続元に制限する、WAF のルールを適用するなどの緩和策がある",
+   "12月11日（JPCERT/CC）: 別の脆弱性 CVE-2026-105519（IIS 上の ASP.NET 環境で、フォーム認証と構成ファイルによるアクセス制限を使っている場合に影響）について、マイクロソフトが12月10日に定例外の更新プログラムを公開した。CVE-2026-142748 の更新を適用済みでも、影響を受ける環境には別途の更新が必要。2つの悪用に関連性を示す証拠は、現時点では確認されていないとされる",
+   "12月11日（JPCERT/CC）: machineKey が窃取された場合は、対策の適用後も遠隔から任意のコードを実行されるおそれがあるため、侵害の可能性を否定できないときは、machineKey や web.config 内の認証情報などを変更することが推奨されている"
+  ],
+  "terms": [
+   "rce",
+   "webshell",
+   "patch",
+   "vulnerability"
+  ],
+  "verifiedAt": "2026-12-14"
+ },
+ {
+  "id": "jpcert-at260038",
+  "date": "2026-12-09",
+  "org": "JPCERT/CC",
+  "severity": "注意",
+  "title": "Adobe AcrobatおよびReaderの脆弱性（APSB26-204）に関する注意喚起",
+  "url": "https://www.jpcert.or.jp/at/2026/at260038.html",
+  "summary": "アドビが公開した Adobe Acrobat と Adobe Acrobat Reader の脆弱性情報（APSB26-204）。悪用したコンテンツをユーザーが開くと、任意のコードが実行されるなどのおそれがある。",
+  "points": [
+   "対象（Windows・macOS）: Acrobat と Acrobat Reader の Continuous 26.003.22182 以前、Acrobat 2024 Classic の 24.001.30429 以前",
+   "対策: Continuous は 26.003.22210、2024 Classic は 24.001.30529 に更新する。メニューの「ヘルプ」から「アップデートの有無をチェック」で更新できる",
+   "注意喚起の本文には、悪用に関する記述はない"
+  ],
+  "terms": [
+   "patch",
+   "vulnerability"
+  ],
+  "verifiedAt": "2026-12-14"
+ },
+ {
+  "id": "jpcert-at260037",
+  "date": "2026-12-09",
+  "org": "JPCERT/CC",
+  "severity": "注意",
+  "title": "2026年12月マイクロソフトセキュリティ更新プログラムに関する注意喚起",
+  "url": "https://www.jpcert.or.jp/at/2026/at260037.html",
+  "summary": "12月の定例セキュリティ更新。悪用されると、遠隔から任意のコードを実行されたり、権限を昇格されたりするおそれがある。月例の更新とは別に、悪用が確認されているとして2件の脆弱性が挙げられている。",
+  "points": [
+   "対策: Microsoft Update や Windows Update などで、セキュリティ更新プログラムを適用する",
+   "悪用が確認されているとされる2件: Azure API Management の権限昇格（CVE-2026-139934）、Microsoft Exchange Server のなりすまし（CVE-2026-145693）",
+   "CVE-2026-145693 の修正は今後公開予定で、それまでは緩和策の実施が求められている"
+  ],
+  "terms": [
+   "patch",
+   "zeroday",
+   "vulnerability"
+  ],
+  "verifiedAt": "2026-12-14"
+ },
+ {
   "id": "jpcert-at260036",
   "date": "2026-12-01",
   "org": "JPCERT/CC",
@@ -14,7 +77,8 @@ ST.NEWS_STATIC = [
    "対象: ソフトウェア版・Premium の 9.3.1 以前、9.0.11 以前、8.8.7 以前（Premium の MT8 系は 2.19 以前）。サポート終了版を含む 3.3 以降のすべてのバージョンが影響を受けるとされる",
    "クラウド版は、12月1日のメンテナンスで修正済み",
    "対策: 修正済みバージョンへのアップデート。早期の対策が難しい場合の回避策として、mt-wizard.cgi の削除が挙げられている",
-   "開発元が侵害調査の方法を公開しており、詳細は開発元の情報を確認する"
+   "開発元が侵害調査の方法を公開しており、詳細は開発元の情報を確認する",
+   "12月10日（JPCERT/CC）: Movable Type をベースとした PowerCMS への影響について、アルファサードが情報を公表・更新している。PowerCMS を使っている場合は、同社の情報を確認し、速やかに対策を適用することが推奨されている"
   ],
   "terms": [
    "cmdi",
@@ -22,7 +86,7 @@ ST.NEWS_STATIC = [
    "patch",
    "vulnerability"
   ],
-  "verifiedAt": "2026-12-07"
+  "verifiedAt": "2026-12-14"
  },
  {
   "id": "rakuten-sec-2026-11-17",
