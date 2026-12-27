@@ -3,6 +3,29 @@
    Updated weekly from JPCERT/CC and IPA primary sources. Newest first. */
 ST.NEWS_STATIC = [
  {
+  "id": "jpcert-at260042",
+  "date": "2026-12-22",
+  "org": "JPCERT/CC",
+  "severity": "緊急",
+  "title": "Movable Typeにおける複数の脆弱性（CVE-2026-139968、CVE-2026-144980、CVE-2026-150519、CVE-2026-154040）に関する注意喚起",
+  "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
+  "summary": "シックス・アパートが12月22日に公表した、Movable Type の複数の脆弱性。悪用されると、任意の Perl コードが実行されたり、機微な情報が取得されたりするおそれがある。同社は、CVE-2026-144980 を悪用した攻撃を観測しているとしており、12月24日の追記で CVE-2026-139968 を悪用した攻撃も観測したとされた。",
+  "points": [
+   "対象: ソフトウェア版・Premium の 9.3.2 以前、9.0.12 以前、8.8.8 以前（Premium の2系は 2.20 以前）。Movable Type 5.1 以降のバージョンも影響を受けるとされる",
+   "クラウド版は、12月22日のメンテナンスで修正済み",
+   "対策: 修正版（Movable Type 9.3.3 / 9.0.13 / 8.8.9、Premium 9.3.3 / 9.0.13 / 2.21）へのアップデート",
+   "早期の対策が難しい場合の緩和策: Data API の無効化、mt.cgi と mt-data-api.cgi へのアクセスの制限。ただし、管理画面の設定で Data API を無効にしても、認証されたシステム管理者は Data API にアクセスできるため、速やかなアップデートが推奨されている",
+   "CVE-2026-150519 と CVE-2026-154040 について、注意喚起の本文に悪用の記述はない",
+   "開発元が侵害調査の方法を公開しており、詳細は開発元の情報を確認する"
+  ],
+  "terms": [
+   "rce",
+   "patch",
+   "vulnerability"
+  ],
+  "verifiedAt": "2026-12-28"
+ },
+ {
   "id": "jpcert-at260041",
   "date": "2026-12-18",
   "org": "JPCERT/CC",
