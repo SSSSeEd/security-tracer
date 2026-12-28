@@ -158,6 +158,7 @@ label.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(
 .sources{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .sources li{display:flex;gap:8px;align-items:baseline;font-size:14px}
 .sources .org{font-family:var(--f-mono);font-size:11px;color:var(--muted);flex:none;min-width:76px}
+.sources a{min-width:0;overflow-wrap:anywhere}
 .verify{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
 
 /* bench: frame for every interactive widget */
