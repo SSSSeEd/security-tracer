@@ -498,3 +498,29 @@ table.tbl td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;whi
 .lx-tree .here{background:var(--packet);color:var(--surface);border-radius:4px;padding:0 5px;font-weight:700}
 .lx-tree .lock{color:var(--attack)}.lx-tree .m{color:var(--muted)}
 .lx-legend{font-size:11px;color:var(--muted);margin:-4px 0 6px}
+
+/* 模擬テスト（#exam） */
+.ex-entry{display:flex;gap:12px;align-items:center;justify-content:space-between;text-decoration:none;color:inherit}
+.ex-tools,.ex-move{display:flex;gap:8px;flex-wrap:wrap}
+.ex-tools{margin:8px 0}
+.ex-move{justify-content:space-between;margin-top:14px}
+.ex-range{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.ex-range button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 12px;min-height:48px;cursor:pointer}
+.ex-range .t{flex:1;min-width:0}
+.ex-range .box{width:18px;height:18px;flex:none;border:2px solid var(--line);border-radius:5px}
+.ex-range button[aria-pressed="true"]{border-color:var(--cc);box-shadow:inset 0 0 0 1px var(--cc)}
+.ex-range button[aria-pressed="true"] .box{background:var(--cc);border-color:var(--cc)}
+.q-opts button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);font-weight:600}
+.ex-sheet{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));margin-top:8px}
+.ex-sheet button{height:44px;border:1px solid var(--line);background:var(--surface);border-radius:8px;cursor:pointer;font-family:var(--f-mono)}
+.ex-sheet button.filled{background:var(--ink);color:var(--surface)}
+.ex-sheet button[aria-current]{outline:3px solid var(--packet);outline-offset:1px}
+.ex-quit{border:0;background:none;text-decoration:underline;cursor:pointer;min-height:44px;font-size:14px;opacity:.7}
+.ex-score b{font-size:44px}
+.ex-bar{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-top:12px;font-size:14px}
+.ex-bar i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.ex-bar i b{display:block;height:100%;background:var(--cc)}
+.ex-review{border-top:1px solid var(--line);padding:8px 0;font-size:14px;overflow-wrap:anywhere}
+.ex-review summary{display:flex;gap:8px;align-items:flex-start;cursor:pointer;min-height:44px;list-style:none}
+.ex-review summary::-webkit-details-marker{display:none}
+.ex-review blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid var(--line)}

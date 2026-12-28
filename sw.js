@@ -1,7 +1,7 @@
 "use strict";
 /* Offline support. Network first (so lessons and news stay current), falling back to the cached copy when offline.
    Same-origin GET only; web fonts from other origins are not cached (system fonts are used offline). */
-const CACHE = "sectracer-v15";
+const CACHE = "sectracer-v16";
 const SHELL = [
   "./",
   "index.html",
@@ -15,6 +15,7 @@ const SHELL = [
   "js/data/scenarios.js",
   "js/data/courses.js",
   "js/data/quiz.js",
+  "js/data/exam.js",
   "js/data/news.js",
   "js/data/legal.js",
   "js/data/ops.js",
@@ -48,6 +49,7 @@ const SHELL = [
   "js/widgets/ops.js",
   "js/redline.js",
   "js/views.js",
+  "js/exam.js",
   "js/app.js"
 ];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

@@ -276,6 +276,7 @@
       }
       const it = quiz.items[quiz.i], t = ST.TERM[it.term];
       v.innerHTML = `<div class="page-h"><div class="eyebrow">Quiz</div><h1>理解度チェック</h1></div>
+        <a class="card ex-entry" href="#exam"><div><b>模擬テスト</b><div class="cap">範囲を選んで10〜20問。最後にまとめて採点</div></div><span aria-hidden="true">›</span></a>
         <div class="card reading" style="width:100%"><div class="q-meta"><span class="date">Q${quiz.i + 1} / ${quiz.items.length}</span><span class="chip">${esc(t.name)}</span></div>
         <p class="q-text">${esc(it.q)}</p><div class="q-opts">${it.order.map(i => `<button type="button" data-i="${i}">${esc(it.a[i])}</button>`).join("")}</div><div data-exp></div></div>`;
       ST.$$("[data-i]", v).forEach(b => b.onclick = () => answer(+b.dataset.i));

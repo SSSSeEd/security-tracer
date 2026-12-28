@@ -75,6 +75,26 @@ if (ST && ST.W) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(s.checked || "")) bad(`出典 ${k}: 確認日（checked, YYYY-MM-DD）がない`);
   });
   ST.QUIZ.forEach((q, i) => { if (!q.term) bad(`quiz #${i + 1}: term がない（出典を引けない）`); if (!q.exp) bad(`quiz #${i + 1}: 解説（exp）がない`); });
+  /* 模擬テスト: 出題は本文・ラボに書いてある内容だけ。根拠の一文が実在することを確かめる。 */
+  const flat = s => String(s).replace(/\*\*|`/g, "").replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, label) => label || (ST.TERM[id] ? ST.TERM[id].name : id));
+  const lessonText = l => flat(l.blocks.map(b => [b.p, b.h, b.callout, b.code, ...(b.list || []), ...(b.key || [])].filter(Boolean).join("\n")).join("\n"));
+  let examCount = 0;
+  Object.entries(ST.EXAM || {}).forEach(([id, qs]) => {
+    const l = ST.LESSON[id]; if (!l) return bad(`exam: 未登録のレッスン ${id}`);
+    const text = lessonText(l);
+    qs.forEach(([lv, q, a, quote, w], i) => {
+      const at = `exam ${id}[${i}]`; examCount++;
+      if (lv !== 1 && lv !== 2) bad(`${at}: レベルは 1 か 2`);
+      if (!q || !Array.isArray(a) || a.length !== 4 || new Set(a).size !== 4) bad(`${at}: 問題文と、重複しない選択肢4つが必要`);
+      /* w はウィジェットのファイル名。そのファイルに、このレッスンのラボの定義と根拠の文字列の両方があること。 */
+      const wf = w && `js/widgets/${w}.js`;
+      const src = wf && lists[0].includes(wf) ? fs.readFileSync(path.join(root, wf), "utf8") : "";
+      const file = src.includes(quote) && l.blocks.some(x => x.w && new RegExp(`ST\\.widget\\(\\s*["'\`]${x.w}["'\`]`).test(src));
+      if (w ? !file : !text.includes(flat(quote || "\0"))) bad(`${at}: 根拠の一文が${w ? "ラボの説明" : "本文"}に見つからない: ${quote}`);
+    });
+  });
+  lessons.forEach(l => { if (!(ST.EXAM || {})[l.id]) bad(`lesson ${l.id}: 模擬テストの問題がない（js/data/exam.js）`); });
+  console.log(`模擬テスト ${examCount}問`);
   const used = new Set([...lessons.flatMap(l => l.practice || []), ...lessons.flatMap(l => l.src || []), ...ST.TERMS.flatMap(t => t.src || []),
     ...Object.values((ST.LEGAL || {}).laws || {}).flatMap(x => x.src || []), ...((ST.LEGAL || {}).practice || []).flatMap(x => x.src || [])]);
   const unused = Object.keys(ST.SRC).filter(k => !used.has(k));
