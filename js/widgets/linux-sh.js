@@ -226,9 +226,9 @@
   });
 
 
-  /* Figure for the lesson: one ls -l line, split into tappable fields. Not listed as a lab (group "linux-fig"). */
+  /* Figure for the lesson: one ls -l line, split into tappable fields. No group, so it is not listed as a lab. */
   ST.widget("lx-lsl", {
-    title: "ls -l の1行を読む", group: "linux-fig", name: "ls -l の1行", desc: "", order: 99,
+    title: "ls -l の1行を読む",
     mount(el) {
       const FIELDS = [
         ["type", "-", "種類", "先頭の1文字。- はファイル、d はディレクトリ。", "u"],

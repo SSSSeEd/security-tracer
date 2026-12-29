@@ -86,6 +86,8 @@ ST.SRC = {
   htb:      {org:"Hack The Box", label:"Hack The Box（実践ラボ・Academy・CTF。料金は公式で確認）", url:"https://www.hackthebox.com/", checked:"2026-11-16"},
   ipavulnrep:{org:"IPA", label:"脆弱性関連情報の届出受付", url:"https://www.ipa.go.jp/security/vuln/report/index.html", checked:"2026-11-04"},
   ipa10org: {org:"IPA", label:"情報セキュリティ10大脅威 2026 解説書（組織編）", url:"https://www.ipa.go.jp/security/10threats/omgdg50000008fi8-att/kaisetsu_2026_soshiki.pdf", checked:"2026-11-03"},
+  anthroai: {org:"Anthropic", label:"AIが指揮するサイバー諜報活動の阻止（英語の報告書、2025年11月）", url:"https://assets.claude.com/d7dd50dd1185f59be051b307150d877f2b82bd2c.pdf", checked:"2026-12-29"},
+  jpcertaof:{org:"JPCERT/CC", label:"AIエージェントを用いた.NET Frameworkの脆弱性の悪用事例（JPCERT/CC Eyes、2026年12月14日）", url:"https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html", checked:"2026-12-29"},
   rakusec:  {org:"楽天証券（公式発表）", label:"当社お客様の情報漏えいの可能性に関するお詫びとお知らせ（2026-11-17付。原因は調査中と記載）", url:"https://www.rakuten-sec.co.jp/web/info/info20261117-02.html", checked:"2026-11-19"},
   piyolog:  {org:"piyolog（報道のまとめ・補助資料）", label:"楽天証券への不正アクセスについてまとめてみた（報道をもとにした整理。事実の根拠は公式発表を優先）", url:"https://piyolog.hatenadiary.jp/entry/2026/11/18/100525", checked:"2026-11-19"},
   nist80053:{org:"NIST", label:"SP 800-53 Rev.5 セキュリティ・プライバシー管理策（SA-3(2) 本番データの利用、SC-7 境界防御）", url:"https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final", checked:"2026-11-19"},
